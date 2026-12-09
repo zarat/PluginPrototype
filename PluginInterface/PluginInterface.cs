@@ -23,4 +23,12 @@ namespace PluginInterface
 	{
 		void Feedback(string Feedback, IPlugin Plugin);
     }
+
+	public interface IPlugin1Functions
+	{
+	    string GetText();
+	    void SetText(string text);
+	    void ClearText();
+	    int Addiere(int a, int b);
+	}
 }
