@@ -100,17 +100,8 @@
       <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="Plugin1.cs" />
-    <Compile Include="QueryEditorForm.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="QueryEditorForm.Designer.cs">
-      <DependentUpon>QueryEditorForm.cs</DependentUpon>
-    </Compile>
     <EmbeddedResource Include="ctlMain.resx">
       <DependentUpon>ctlMain.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="QueryEditorForm.resx">
-      <DependentUpon>QueryEditorForm.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

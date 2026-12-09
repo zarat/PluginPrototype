@@ -6,8 +6,8 @@ namespace Plugin1Namespace
 	/// <summary>
 	/// Plugin2
 	/// </summary>
-	public class Plugin : IPlugin  // <-- See how we inherited the IPlugin interface?
-	{
+	public class Plugin : IPlugin, IPlugin1Functions  // <-- See how we inherited the IPlugin interface?
+    {
 		public Plugin()
 		{
 			// constructor logic here
@@ -90,7 +90,9 @@ namespace Plugin1Namespace
             //this.Host.Feedback("Plugin Custom Query closed", this);
         }
 
-		public string GetText()
+        
+
+        public string GetText()
 		{
 		    return ((ctlMain)myMainInterface).InputText;
 		}
