@@ -22,6 +22,7 @@ namespace PluginInterface
 	public interface IPluginHost
 	{
 		void Feedback(string Feedback, IPlugin Plugin);
+        IPlugin GetPlugin(string name);
     }
 
 	public interface IPlugin1Functions
