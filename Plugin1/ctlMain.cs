@@ -236,7 +236,7 @@ namespace Plugin1Namespace
 
                 this.Invoke((MethodInvoker)delegate
                 {
-                    this.toolStripStatusLabel1.Text = "Die Abfrage wurde übermittelt und wird von der Datenbank verarbeitet. Dieser Vorgang kann mitunter einige Zeit in Anspruch nehmen.";
+                    this.toolStripStatusLabel1.Text = "Die Abfrage wurde Ã¼bermittelt und wird von der Datenbank verarbeitet. Dieser Vorgang kann mitunter einige Zeit in Anspruch nehmen.";
                 });
                 Application.DoEvents();
 
@@ -298,7 +298,12 @@ namespace Plugin1Namespace
             //dataGridView1.Refresh();
             this.Host.Feedback("Filtere Abfrage", this.PluginContext);
 
-            var dt = (DataTable)dataGridView1.DataSource;
+            //var dt = (DataTable)dataGridView1.DataSource;
+            if (!(dataGridView1.DataSource is DataTable dt))
+            {
+                MessageBox.Show("Bitte zuerst eine Abfrage ausfÃ¼hren.");
+                return;
+            }
             string filterValue = textBox_Filter.Text.Trim();
 
             if (checkBox_Filter.Checked == false)
@@ -310,12 +315,12 @@ namespace Plugin1Namespace
                 {
                     if (column.DataType == typeof(string))
                     {
-                        // Bedingung für Textspalten
+                        // Bedingung fÃ¼r Textspalten
                         filterConditions.Add($"{column.ColumnName} LIKE '%{filterValue}%'");
                     }
                     else if (column.DataType == typeof(int) || column.DataType == typeof(double) || column.DataType == typeof(float) || column.DataType == typeof(decimal))
                     {
-                        // Bedingung für numerische Spalten
+                        // Bedingung fÃ¼r numerische Spalten
                         if (decimal.TryParse(filterValue, out decimal decimalValue))
                         {
                             filterConditions.Add($"{column.ColumnName} <> {decimalValue}");
@@ -323,7 +328,7 @@ namespace Plugin1Namespace
                     }
                     else if (column.DataType == typeof(DateTime))
                     {
-                        // Bedingung für Datumsspalten
+                        // Bedingung fÃ¼r Datumsspalten
                         if (DateTime.TryParse(filterValue, out DateTime dateTimeValue))
                         {
                             filterConditions.Add($"{column.ColumnName} <> #{dateTimeValue:MM/dd/yyyy}#");
@@ -365,7 +370,7 @@ namespace Plugin1Namespace
             {
                 if (editor.ShowDialog() == DialogResult.OK)
                 {
-                    // Wenn OK gedrückt wurde, speichere den Query und aktualisiere das Control
+                    // Wenn OK gedrÃ¼ckt wurde, speichere den Query und aktualisiere das Control
                     this.query = editor.QueryText;
                 }
             }
