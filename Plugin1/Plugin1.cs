@@ -90,5 +90,25 @@ namespace Plugin1Namespace
             //this.Host.Feedback("Plugin Custom Query closed", this);
         }
 
+		public string GetText()
+		{
+		    return ((ctlMain)myMainInterface).InputText;
+		}
+		
+		public void SetText(string text)
+		{
+		    ((ctlMain)myMainInterface).InputText = text;
+		}
+		
+		public void ClearText()
+		{
+		    ((ctlMain)myMainInterface).InputText = "";
+		}
+		
+		public int Addiere(int a, int b)
+		{
+		    return a + b + 1;
+		}
+
 	}
 }
