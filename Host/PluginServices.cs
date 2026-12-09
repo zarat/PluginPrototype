@@ -183,6 +183,11 @@ namespace Host
 			newForm = null;
 			
 		}
+		
+		public IPlugin GetPlugin(string name)
+        {
+            return colAvailablePlugins.Find(name)?.Instance;
+        }
 	
 	}
 	
