@@ -286,7 +286,8 @@ namespace Plugin1Namespace
             //string query = ""; // textBox_query.Text;
             this.Host.Feedback("Starte Abfrage", this.PluginContext);
 
-            await Task.Run(() => TestSQL(query));
+            if(!string.IsNullOrEmpty(query)) { await Task.Run(() => TestSQL(query)); }
+            else { this.toolStripStatusLabel1.Text = "Fehler! Der Query ist leer.";  }
 
         }
 
